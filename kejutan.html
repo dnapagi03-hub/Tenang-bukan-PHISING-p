@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kejutan untuk Kamu 💙</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom right, #c6e6ff, #a4d1ff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+  }
+
+  h1 {
+    color: #004b8d;
+    font-size: 2em;
+    margin-bottom: 20px;
+    z-index: 1000;
+  }
+
+  button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    z-index: 1000;
+  }
+
+  button:hover { background: #0056b3; }
+
+  .photo-container {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    z-index: 10;
+  }
+
+  .photo-container img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: popIn 0.6s forwards;
+  }
+
+  @keyframes popIn { to { opacity:1; transform: scale(1); } }
+
+  .balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 50px;
+    pointer-events: none;
+    animation: floatUp 6s ease-in infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+  <h1>💌 Ada sesuatu buat kamu 💌</h1>
+  <button id="startButton">Lihat Kejutannya</button>
+
+  <div class="photo-container" id="photoContainer">
+    <img src="https://drive.google.com/uc?export=view&id=1bK-OLzP11lNSeRXpo5Ebxdphkv9ox9Vv" />
+    <img src="https://drive.google.com/uc?export=view&id=1YrzuVRwaVlcd7VhuRedDq5ljfrv8rI2I" />
+    <img src="https://drive.google.com/uc?export=view&id=1x3SKv46xhSwYxlCwgqGgUASJanFLgpWt" />
+    <img src="https://drive.google.com/uc?export=view&id=1tK42kXJdNnwSJ3S8El7caMY5ThjlacPo" />
+    <img src="https://drive.google.com/uc?export=view&id=1dm_JJ0YdR7-SJk2M1Ai1sSso0ICcJPk-" />
+    <img src="https://drive.google.com/uc?export=view&id=1FtR0me0oWUerQSBy9vlTgVIikZzmSX6V" />
+  </div>
+
+  <audio id="music" src="https://cdn.pixabay.com/download/audio/2023/01/09/audio_1677a637b1.mp3?filename=happy-birthday-jazz-13006.mp3"></audio>
+  <canvas id="confetti"></canvas>
+
+<script>
+const startButton = document.getElementById("startButton");
+const photoContainer = document.getElementById("photoContainer");
+const music = document.getElementById("music");
+
+startButton.addEventListener("click", () => {
+  startButton.style.display = "none";
+  document.querySelector("h1").style.display = "none";
+  photoContainer.style.display = "flex";
+  music.play();
+  launchBalloons();
+  startConfetti();
+});
+
+function launchBalloons() {
+  for (let i = 0; i < 12; i++) {
+    const balloon = document.createElement("img");
+    balloon.src = "https://cdn-icons-png.flaticon.com/512/869/869869.png";
+    balloon.classList.add("balloon");
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.animationDuration = 4 + Math.random() * 3 + "s";
+    document.body.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 7000);
+  }
+}
+
+// Confetti
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const confettis = [];
+for(let i=0;i<150;i++){
+  confettis.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*6+2,d:Math.random()*10});
+}
+
+let angle=0;
+function drawConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confettis.forEach(c=>{
+    ctx.beginPath();
+    ctx.fillStyle=`hsl(${Math.random()*360},100%,70%)`;
+    ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  update();
+}
+
+function update(){
+  angle+=0.01;
+  confettis.forEach(c=>{
+    c.y+=Math.cos(angle+c.d)+1+c.r/2;
+    c.x+=Math.sin(angle);
+    if(c.y>canvas.height){c.y=0;c.x=Math.random()*canvas.width;}
+  });
+}
+
+function startConfetti(){setInterval(drawConfetti,20);}
+</script>
+</body>
+</html>
